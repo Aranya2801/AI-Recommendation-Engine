@@ -1,0 +1,59 @@
+# Search space for the MovieLens-1M benchmark.
+#
+# Every list is expanded into a grid. The grids are deliberately small and
+# about the same size for each model, because I wanted the comparison to be
+# about the models and not about who got more tuning. Everything runs on
+# CPU, which is why the neural grids are not bigger.
+#
+# For neural models `epochs` is the maximum; validation NDCG@10 is checked
+# every `eval_every` epochs and the best epoch is reused for the final run.
+
+[data]
+root = "data/ml-1m"
+min_user_inter = 5
+negatives = 999          # sampled-metric pool per user (prefixes give 100/500/1000)
+neg_seed = 0
+
+[final]
+seeds = [0, 1, 2]        # seeds for the stochastic models on the test run
+
+[models.Pop]
+
+[models.ItemKNN]
+k = [50, 100, 200, 400]
+shrink = [0.0, 10.0, 50.0]
+
+[models.EASE]
+l2 = [100.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0]
+
+[models.iALS]
+factors = [64, 128, 256]
+alpha = [2.0, 10.0, 40.0]   # 2 won and it is the edge of the grid, see README limitations
+reg = [0.1, 10.0]
+iters = [15]
+
+[models.BPR-MF]
+factors = [64, 128]
+reg = [1e-5, 1e-4]
+lr = [5e-3]
+epochs = [60]
+eval_every = 10
+
+[models.NeuMF]
+gmf_dim = [16, 32, 64]
+mlp_dims = [[64, 32, 16]]
+n_neg = [4]
+lr = [1e-3]
+epochs = [20]
+eval_every = 5
+
+[models.SASRec]
+d = [64]
+max_len = [200]
+blocks = [2]
+dropout = [0.2]
+lr = [1e-3]
+batch_size = [128]
+epochs = [80]
+eval_every = 10
+final_seeds = [0]        # one seed only, a full SASRec run is ~45 min on CPU
