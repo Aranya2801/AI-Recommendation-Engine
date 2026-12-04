@@ -13,6 +13,7 @@ FAST = {
     "iALS": {"factors": 8, "iters": 3},
     "BPR-MF": {"factors": 8, "epochs": 2, "batch_size": 256},
     "NeuMF": {"gmf_dim": 8, "mlp_dims": (16, 8), "epochs": 2, "batch_size": 256},
+    "Markov": {"window": 3},
     "SASRec": {"d": 16, "max_len": 12, "epochs": 2, "batch_size": 32},
 }
 
