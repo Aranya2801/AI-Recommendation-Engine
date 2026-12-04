@@ -1,50 +1,14 @@
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
-dist/
-build/
 .venv/
 venv/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
-htmlcov/
-.coverage
-coverage.xml
+.ipynb_checkpoints/
 
-# Node
-node_modules/
-frontend/.next/
-frontend/out/
-
-# Environment
-.env
-.env.local
-.env.*.local
-
-# Data
-datasets/raw/
-datasets/processed/
+# MovieLens is not redistributable, scripts download it
 data/
 
-# ML artifacts
-ml/artifacts/
-mlruns/
-*.pkl
-*.joblib
-*.pt
-*.pth
-
-# Docker
-docker/grafana/
-
-# IDE
-.vscode/
-.idea/
-*.swp
+.env
 .DS_Store
-
-# Logs
-*.log
-logs/
