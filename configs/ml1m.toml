@@ -27,8 +27,9 @@ shrink = [0.0, 10.0, 50.0]
 l2 = [100.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0]
 
 [models.iALS]
+# the first version of this grid started at alpha=2 and 2 won, so I added 0.5 and 1
 factors = [64, 128, 256]
-alpha = [2.0, 10.0, 40.0]   # 2 won and it is the edge of the grid, see README limitations
+alpha = [0.5, 1.0, 2.0, 10.0, 40.0]
 reg = [0.1, 10.0]
 iters = [15]
 
